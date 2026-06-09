@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compliance Insights Enablement</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --color-wb-400:   #6733ff;
+    --color-wb-500:   #4426bd;
+    --color-wb-200:   #e3dafe;
+    --color-wb-100:   #f2f0ff;
+    --color-wb-50:    #f9f7ff;
+
+    --color-n-900:    #282c2e;
+    --color-n-700:    #54595c;
+    --color-n-600:    #73777a;
+    --color-n-300:    #c1c6c9;
+    --color-n-200:    #dfe3e5;
+    --color-n-100:    #edf1f5;
+    --color-n-50:     #f6f8fa;
+    --color-n-0:      #ffffff;
+
+    --border-radius:  8px;
+    --border-radius-2: 2px;
+
+    --duration-moderate: 200ms;
+    --duration-slow:     300ms;
+    --ease-default:      ease-in-out;
+    --ease-enter:        ease-out;
+  }
+
+  body {
+    background: var(--color-n-50);
+    color: var(--color-n-900);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding: 40px 24px 64px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--color-wb-400);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-mark svg {
+    width: 17px;
+    height: 17px;
+    fill: var(--color-n-0);
+  }
+
+  .logo-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-n-600);
+  }
+
+  /* Eyebrow */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-wb-400);
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--color-n-900);
+    margin-bottom: 16px;
+  }
+
+  .intro {
+    font-size: 1rem;
+    color: var(--color-n-700);
+    margin-bottom: 32px;
+    max-width: 580px;
+    line-height: 1.6;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--color-n-200);
+    margin: 32px 0;
+  }
+
+  /* Section header row */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-n-600);
+  }
+
+  .expand-hint {
+    font-size: 0.75rem;
+    color: var(--color-n-600);
+    font-style: italic;
+  }
+
+  /* Accordion */
+  .accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .accordion-item {
+    background: var(--color-n-0);
+    border: 1.5px solid var(--color-n-200);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: border-color var(--duration-moderate) var(--ease-default),
+                box-shadow var(--duration-moderate) var(--ease-default);
+  }
+
+  .accordion-item.open {
+    border-color: var(--color-wb-400);
+    box-shadow: 0 2px 16px rgba(103, 51, 255, 0.1);
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--color-n-900);
+  }
+
+  .accordion-trigger:focus-visible {
+    outline: 2px solid var(--color-wb-400);
+    outline-offset: -2px;
+    border-radius: 6px;
+  }
+
+  .step-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-n-100);
+    border: 1.5px solid var(--color-n-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-n-600);
+    flex-shrink: 0;
+    transition: background var(--duration-moderate) var(--ease-default),
+                border-color var(--duration-moderate) var(--ease-default),
+                color var(--duration-moderate) var(--ease-default);
+  }
+
+  .accordion-item.open .step-badge {
+    background: var(--color-wb-400);
+    border-color: var(--color-wb-400);
+    color: var(--color-n-0);
+  }
+
+  .trigger-text { flex: 1; }
+
+  .trigger-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-n-900);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .trigger-meta {
+    font-size: 0.75rem;
+    color: var(--color-n-600);
+  }
+
+  .type-tag {
+    color: var(--color-wb-400);
+    font-weight: 600;
+  }
+
+  .chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--color-n-300);
+    flex-shrink: 0;
+    transition: transform var(--duration-slow) var(--ease-default);
+  }
+
+  .accordion-item.open .chevron {
+    transform: rotate(180deg);
+  }
+
+  .accordion-body {
+    display: none;
+    padding: 0 20px 20px 62px;
+  }
+
+  .accordion-item.open .accordion-body {
+    display: block;
+  }
+
+  .accordion-body p {
+    font-size: 0.875rem;
+    color: var(--color-n-700);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .what-youll-learn {
+    background: var(--color-wb-50);
+    border: 1px solid var(--color-wb-200);
+    border-radius: var(--border-radius);
+    padding: 14px 16px;
+  }
+
+  .learn-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-wb-400);
+    margin-bottom: 10px;
+  }
+
+  .learn-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .learn-list li {
+    font-size: 0.875rem;
+    color: var(--color-n-700);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+
+  .learn-list li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-wb-400);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  /* Note block */
+  .note {
+    background: var(--color-wb-100);
+    border-left: 3px solid var(--color-wb-400);
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    padding: 14px 16px;
+    font-size: 0.875rem;
+    color: var(--color-n-700);
+    line-height: 1.6;
+  }
+
+  .note strong {
+    color: var(--color-wb-400);
+    font-weight: 600;
+  }
+
+  /* Ready row */
+  .ready-row {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ready-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-wb-400);
+    flex-shrink: 0;
+  }
+
+  .ready-text {
+    font-size: 0.875rem;
+    color: var(--color-n-600);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-mark">
+    <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 4h14v2H3V4zm0 5h14v2H3V9zm0 5h9v2H3v-2z"/>
+    </svg>
+  </div>
+  <span class="logo-label">Wrapbook Enablement</span>
+</div>
+
+<div class="eyebrow">Learning Path</div>
+<h1>Compliance Insights Enablement</h1>
+<p class="intro">
+  Wrapbook's Compliance Insights presentation gives commercial clients something they can't get anywhere else: a clear view of their own payroll timeliness data and what to do about it. This path prepares you to deliver that presentation independently, from the first slide to the follow-up booked at the end of the call.
+</p>
+
+<div class="divider"></div>
+
+<div class="section-header">
+  <span class="section-label">What's in this path</span>
+  <span class="expand-hint">Select any item to expand</span>
+</div>
+
+<div class="accordion">
+
+  <div class="accordion-item" id="item-1">
+    <button class="accordion-trigger" onclick="toggle('item-1')" aria-expanded="false">
+      <div class="step-badge">1</div>
+      <div class="trigger-text">
+        <span class="trigger-title">Compliance Insights: The Foundation</span>
+        <span class="trigger-meta"><span class="type-tag">Course</span> &nbsp;·&nbsp; 10-15 min</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="accordion-body">
+      <p>Before you can present this material confidently, you need to understand it. This course covers what the Compliance Insights program is, why Wrapbook offers it, and the payroll timeliness compliance concepts that sit behind every slide in the deck.</p>
+      <div class="what-youll-learn">
+        <div class="learn-label">You'll be able to</div>
+        <ul class="learn-list">
+          <li>Explain what pay-period compliance means and why timeliness is the risk that matters most</li>
+          <li>Describe how California and New York concentrate the risk for commercial production</li>
+          <li>Compare weekly, bi-weekly, and semi-monthly pay schedules and explain what the data says about each</li>
+          <li>Apply the CBA vs. labor law rule of thumb when a client asks which one wins</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" id="item-2">
+    <button class="accordion-trigger" onclick="toggle('item-2')" aria-expanded="false">
+      <div class="step-badge">2</div>
+      <div class="trigger-text">
+        <span class="trigger-title">Compliance Insights: Delivering the Call</span>
+        <span class="trigger-meta"><span class="type-tag">Course</span> &nbsp;·&nbsp; 20-30 min</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="accordion-body">
+      <p>This course walks you through the presentation section by section. For each part of the deck, you'll watch how it's delivered, learn what you need to hit, and practice presenting it in your own words before moving on. Practice recordings in this course are ungraded and for your own reps.</p>
+      <div class="what-youll-learn">
+        <div class="learn-label">You'll be able to</div>
+        <ul class="learn-list">
+          <li>Open the room, set the right tone, and frame the call before a single data slide appears</li>
+          <li>Walk a client through their payroll timeliness data and respond to questions about what they're seeing</li>
+          <li>Make the bi-weekly case clearly and handle pushback from a client who's on semi-monthly</li>
+          <li>Close the call with the three operational recommendations and book the next review before you hang up</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" id="item-3">
+    <button class="accordion-trigger" onclick="toggle('item-3')" aria-expanded="false">
+      <div class="step-badge">3</div>
+      <div class="trigger-text">
+        <span class="trigger-title">Compliance Insights: Full Call Certification</span>
+        <span class="trigger-meta"><span class="type-tag">Challenge</span> &nbsp;·&nbsp; 25 min</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="accordion-body">
+      <p>Record yourself delivering the Compliance Insights presentation from open to close. You'll be assessed on how well you open the room, walk the client through their data, make the case for bi-weekly, and close with clear next steps. This challenge is AI-graded.</p>
+      <div class="what-youll-learn">
+        <div class="learn-label">You'll be assessed on</div>
+        <ul class="learn-list">
+          <li>Opening the room: setting context, delivering the not-a-gotcha framing, and walking the agenda</li>
+          <li>Handling a data challenge: responding accurately when a client questions what they're seeing</li>
+          <li>Making the bi-weekly case: presenting the data clearly and holding your position under pushback</li>
+          <li>Closing the call: landing the three recommendations and booking the next review on the call</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="note">
+  <strong>Before you start:</strong> Complete the two courses in order before attempting the certification challenge. The practice recordings inside Course 2 are ungraded. The certification challenge is the only thing that gets scored.
+</div>
+
+<div class="ready-row">
+  <div class="ready-dot"></div>
+  <span class="ready-text">Select Course 1 above to get started.</span>
+</div>
+
+<script>
+  function toggle(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    const btn = item.querySelector('.accordion-trigger');
+    document.querySelectorAll('.accordion-item').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+</script>
+
+</body>
+</html>
